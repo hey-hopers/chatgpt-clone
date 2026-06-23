@@ -1,0 +1,108 @@
+.App {
+  display: flex;
+  min-height: 100vh;
+  background-color: #202123;
+  color: white;
+}
+
+.chatbox {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: #343541;
+}
+
+.chat-log {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 160px;
+  text-align: left;
+}
+
+.chat-input-holder {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 260px;
+  padding: 20px 24px 24px;
+  background: linear-gradient(180deg, rgba(52, 53, 65, 0), #343541 28%);
+}
+
+.chat-input-holder form {
+  display: flex;
+  width: min(860px, 100%);
+  margin: 0 auto;
+  gap: 10px;
+}
+
+.chat-input-textarea {
+  flex: 1;
+  min-height: 48px;
+  padding: 0 16px;
+  color: white;
+  font-size: 1rem;
+  line-height: 48px;
+  background-color: #40414f;
+  border: 1px solid #565869;
+  border-radius: 8px;
+  outline: none;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+.chat-input-textarea:focus {
+  border-color: #10a37f;
+}
+
+.chat-input-textarea:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.send-button {
+  min-width: 92px;
+  min-height: 48px;
+  padding: 0 16px;
+  color: white;
+  font-weight: 700;
+  background-color: #10a37f;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.send-button:hover:not(:disabled) {
+  background-color: #0e8f70;
+}
+
+.send-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.chat-error {
+  width: min(860px, 100%);
+  margin: 0 auto 10px;
+  color: #ffd7d7;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+@media (max-width: 720px) {
+  .App {
+    flex-direction: column;
+  }
+
+  .chat-input-holder {
+    left: 0;
+    padding: 18px 14px;
+  }
+
+  .chat-input-holder form {
+    gap: 8px;
+  }
+
+  .send-button {
+    min-width: 76px;
+  }
+}
